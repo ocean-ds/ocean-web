@@ -1,9 +1,16 @@
+import {
+  colorComplementaryPure,
+  colorStatusWarningPure,
+  colorStatusPositivePure,
+  colorStatusNegativePure,
+} from '@useblu/ocean-tokens/web/tokens';
+
 export const mockedDoughnutData = [
   {
     id: 1,
     count: 35,
     percentage: 35,
-    color: '#13BDBD',
+    color: colorComplementaryPure,
     descriptionLevel1: 'A vencer',
     descriptionLevel2: 35,
   },
@@ -11,7 +18,7 @@ export const mockedDoughnutData = [
     id: 2,
     count: 10,
     percentage: 10,
-    color: '#FFA347',
+    color: colorStatusWarningPure,
     descriptionLevel1: 'Vencidos',
     descriptionLevel2: 10,
   },
@@ -19,7 +26,7 @@ export const mockedDoughnutData = [
     id: 3,
     count: 50,
     percentage: 50,
-    color: '#3DCC64',
+    color: colorStatusPositivePure,
     descriptionLevel1: 'Pagos',
     descriptionLevel2: 50,
   },
@@ -27,7 +34,7 @@ export const mockedDoughnutData = [
     id: 4,
     count: 5,
     percentage: 5,
-    color: '#F5456E',
+    color: colorStatusNegativePure,
     descriptionLevel1: 'Cancelados',
     descriptionLevel2: 5,
   },

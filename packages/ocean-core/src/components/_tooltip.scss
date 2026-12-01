@@ -28,7 +28,7 @@ $arrow-directions: (
 @mixin normalized-text() {
   font-size: $font-size-xxxs;
   font-style: normal;
-  font-weight: normal;
+  font-weight: $font-weight-regular;
   text-indent: 0;
   text-shadow: none;
 }
