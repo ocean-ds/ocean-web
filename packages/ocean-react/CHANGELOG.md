@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.154.2](https://github.com/ocean-ds/ocean-web/compare/v1.154.1...v1.154.2) (2026-12-07)
+
+### Bug Fixes
+
+- **drawer:** expõe a drawer aberta para leitores de tela ([#1308](https://github.com/ocean-ds/ocean-web/issues/1308)) ([470e807](https://github.com/ocean-ds/ocean-web/commit/470e807edba95227449dadb6ff58713ac6c3930b))
+
 ## [1.154.1](https://github.com/ocean-ds/ocean-web/compare/v1.154.0...v1.154.1) (2026-11-19)
 
 ### Bug Fixes
