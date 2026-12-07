@@ -62,7 +62,7 @@ test('CT-1: uma drawer só abre e fecha como antes, sem a pilha', () => {
   );
   expect(document.querySelector('.ods-drawer__body')).not.toBeInTheDocument();
   expect(screen.queryByTestId('drawer-dim')).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Fechar', hidden: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
   expect(onClose).toHaveBeenCalled();
 });
 
@@ -94,9 +94,7 @@ test('CT-3: clicar na de trás volta para ela e fechar uma fecha as seguintes', 
   expect(openDrawers()).toHaveLength(1);
   fireEvent.click(screen.getByText('Second drawer'));
   fireEvent.click(screen.getByText('Third drawer'));
-  fireEvent.click(
-    screen.getAllByRole('button', { name: 'Fechar', hidden: true })[1]
-  );
+  fireEvent.click(screen.getAllByRole('button', { name: 'Fechar' })[1]);
   expect(openDrawers()).toHaveLength(1);
   fireEvent.click(document.querySelector('.ods-overlay') as Element);
   expect(openDrawers()).toHaveLength(0);
@@ -120,7 +118,7 @@ test('CT-5: no celular só a de cima aparece, com seta de voltar', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Open drawer' }));
   fireEvent.click(screen.getByText('Second drawer'));
   expect(openDrawers()).toHaveLength(1);
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar', hidden: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar' }));
   expect(openDrawers()).toHaveLength(1);
   expect(openDrawers()[0].querySelector('[aria-label="Voltar"]')).toBeNull();
   expect(drawerStackLimit(375, true)).toBe(3);

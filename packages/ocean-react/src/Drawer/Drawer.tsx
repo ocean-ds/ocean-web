@@ -221,7 +221,7 @@ const Drawer = ({
         floating && 'ods-overlay--floating',
         hideOverlay && 'ods-overlay--transparent'
       )}
-      aria-hidden="true"
+      aria-hidden={open ? undefined : true}
       onClick={handleOverlayClose}
       ref={drawerRef}
       style={overlayStyle}
