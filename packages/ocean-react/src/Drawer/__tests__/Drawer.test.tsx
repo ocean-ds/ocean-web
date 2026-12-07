@@ -238,9 +238,7 @@ describe('stack props (MR-795)', () => {
       'ods-drawer ods-drawer--open ods-drawer--right ods-drawer--small ods-drawer--floating'
     );
     expect(drawer).not.toHaveAttribute('style');
-    expect(screen.getByRole('button', { hidden: true })).toHaveTextContent(
-      'mock-x-outline-xvg'
-    );
+    expect(screen.getByRole('button')).toHaveTextContent('mock-x-outline-xvg');
   });
 
   test('floating={false} keeps the legacy edge-attached markup', () => {
@@ -384,7 +382,7 @@ describe('stack props (MR-795)', () => {
       document.querySelector('.ods-drawer__content--header--left')
     ).toBeInTheDocument();
 
-    const back = screen.getByRole('button', { name: 'Voltar', hidden: true });
+    const back = screen.getByRole('button', { name: 'Voltar' });
     expect(back).toHaveTextContent('mock-arrow-left-xvg');
 
     fireEvent.click(back);
@@ -454,9 +452,7 @@ describe('stack props (MR-795)', () => {
     test('the X of a dimmed drawer still closes it', () => {
       const { onDimClick, onDrawerClose } = renderDimmed({ dim: 'far' });
 
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Fechar', hidden: true })
-      );
+      fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
 
       expect(onDrawerClose).toHaveBeenCalledTimes(1);
       expect(onDimClick).not.toHaveBeenCalled();
@@ -467,12 +463,12 @@ describe('stack props (MR-795)', () => {
 
       const back = screen.getByRole('button', {
         name: 'Voltar para esta janela',
-        hidden: true,
       });
       expect(back).toHaveAttribute('tabindex', '0');
-      expect(
-        screen.getByRole('button', { name: 'Fechar', hidden: true })
-      ).toHaveAttribute('tabindex', '-1');
+      expect(screen.getByRole('button', { name: 'Fechar' })).toHaveAttribute(
+        'tabindex',
+        '-1'
+      );
 
       fireEvent.click(back);
       expect(onDimClick).toHaveBeenCalledTimes(1);
@@ -518,11 +514,12 @@ describe('stack props (MR-795)', () => {
         </Drawer>
       );
 
-      expect(
-        screen.getByRole('button', { name: 'Fechar', hidden: true })
-      ).toHaveClass('ods-icon-btn ods-icon-btn--sm ods-icon-btn--light', {
-        exact: true,
-      });
+      expect(screen.getByRole('button', { name: 'Fechar' })).toHaveClass(
+        'ods-icon-btn ods-icon-btn--sm ods-icon-btn--light',
+        {
+          exact: true,
+        }
+      );
       expect(
         document.querySelector('.ods-drawer__content--header')
       ).toHaveClass('ods-drawer__content--header--icon');
@@ -541,9 +538,7 @@ describe('stack props (MR-795)', () => {
         </Drawer>
       );
 
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Voltar', hidden: true })
-      );
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar' }));
       expect(onBack).toHaveBeenCalledTimes(1);
     });
 
@@ -571,11 +566,12 @@ describe('MR-877: X, title and actions', () => {
       </Drawer>
     );
 
-    expect(
-      screen.getByRole('button', { name: 'Fechar', hidden: true })
-    ).toHaveClass('ods-icon-btn ods-icon-btn--sm ods-icon-btn--light', {
-      exact: true,
-    });
+    expect(screen.getByRole('button', { name: 'Fechar' })).toHaveClass(
+      'ods-icon-btn ods-icon-btn--sm ods-icon-btn--light',
+      {
+        exact: true,
+      }
+    );
   });
 
   test('closeButton="legacy" keeps the X as a Button', () => {
@@ -706,5 +702,37 @@ describe('MR-877: X, title and actions', () => {
     const header = document.querySelector('.ods-drawer__content--header');
     expect(header).not.toHaveClass('ods-drawer__content--header--warning');
     expect(header).not.toHaveClass('ods-drawer__content--header--negative');
+  });
+});
+
+describe('accessibility', () => {
+  test('exposes the open drawer to assistive technology', () => {
+    render(
+      <Drawer open overlayClose={jest.fn()} title="Título">
+        <p>Drawer content!</p>
+      </Drawer>
+    );
+
+    expect(screen.getByTestId('drawer-overlay')).not.toHaveAttribute(
+      'aria-hidden'
+    );
+    expect(screen.getByRole('button', { name: 'Fechar' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Título' })).toBeInTheDocument();
+  });
+
+  test('hides the closed drawer from assistive technology', () => {
+    render(
+      <Drawer open={false} overlayClose={jest.fn()}>
+        <p>Drawer content!</p>
+      </Drawer>
+    );
+
+    expect(screen.getByTestId('drawer-overlay')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+    expect(
+      screen.queryByRole('button', { name: 'Fechar' })
+    ).not.toBeInTheDocument();
   });
 });
