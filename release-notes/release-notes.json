@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:47:39.471Z",
+  "generatedAt": "2026-12-08T04:26:10.818Z",
   "complete": true,
   "repos": {
     "web": {
@@ -7,6 +7,24 @@
       "url": "https://github.com/ocean-ds/ocean-web/releases",
       "status": "ok",
       "releases": [
+        {
+          "version": "v1.154.2",
+          "date": "2026-12-07T16:48:51Z",
+          "url": "https://github.com/ocean-ds/ocean-web/releases/tag/v1.154.2",
+          "groups": {
+            "added": [],
+            "fixed": [
+              {
+                "text": "expõe a drawer aberta para leitores de tela",
+                "scope": "drawer",
+                "pr": 1308,
+                "url": "https://github.com/ocean-ds/ocean-web/pull/1308"
+              }
+            ],
+            "removed": [],
+            "other": []
+          }
+        },
         {
           "version": "v1.154.1",
           "date": "2026-11-19T18:15:57Z",
@@ -1513,23 +1531,6 @@
                 "text": "token on deploy-docs.yml",
                 "pr": 1164,
                 "url": "https://github.com/ocean-ds/ocean-web/pull/1164"
-              }
-            ],
-            "removed": [],
-            "other": []
-          }
-        },
-        {
-          "version": "v1.89.1",
-          "date": "2025-07-22T18:59:51Z",
-          "url": "https://github.com/ocean-ds/ocean-web/releases/tag/v1.89.1",
-          "groups": {
-            "added": [],
-            "fixed": [
-              {
-                "text": "adjust line-height in Shortcut component styles for improved layout",
-                "pr": 1159,
-                "url": "https://github.com/ocean-ds/ocean-web/pull/1159"
               }
             ],
             "removed": [],
