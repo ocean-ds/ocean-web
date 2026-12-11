@@ -7,13 +7,17 @@ on:
       - next
 
 env:
-  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
   GH_TOKEN: ${{ secrets.GH_TOKEN }}
   CI: true
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      # The release commit, the tag and the GitHub release use GH_TOKEN, not GITHUB_TOKEN.
+      contents: read
+      # npm Trusted Publishing (OIDC): Lerna exchanges this token for a short-lived publish token.
+      id-token: write
     steps:
       - uses: actions/checkout@v2
         with:
@@ -30,11 +34,8 @@ jobs:
       - name: Use Node.js environment
         uses: actions/setup-node@v4
         with:
-          node-version: '18.x'
+          node-version: '24.x'
           registry-url: https://registry.npmjs.org/
-
-      - name: Authenticate with Registry
-        run: npm whoami
 
       - name: Get yarn cache directory path
         id: yarn-cache-dir-path
