@@ -361,3 +361,43 @@
     padding-top: $spacing-stack-xxs;
   }
 }
+
+// Caption full width (`captionLayout="full-width"`): the caption leaves the text column and
+// gets its own line below the row, across the whole width, in full. The main row gives its
+// bottom padding to the caption line; the amount stays centered with title and description.
+// Shared by Read Only and by the main row of the Expandable.
+.ods-transaction-list--caption-full-width > .ods-transaction-list__main {
+  padding-bottom: 0;
+}
+
+.ods-transaction-list__caption-row {
+  box-sizing: border-box;
+  display: flex;
+  gap: $spacing-inline-xxs-extra;
+  padding: $spacing-stack-xxxs $spacing-inline-xs $spacing-stack-xs;
+  width: 100%;
+}
+
+.ods-transaction-list--compact .ods-transaction-list__caption-row,
+.ods-list-expandable--compact .ods-transaction-list__caption-row {
+  padding-bottom: $spacing-stack-xxs;
+}
+
+// Same width as the leading icon, so the caption starts where the text starts.
+.ods-transaction-list__caption-leading {
+  flex-shrink: 0;
+  width: $spacing-inline-sm;
+}
+
+.ods-transaction-list__caption {
+  color: $color-interface-dark-down;
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+
+  &--inactive {
+    color: $color-interface-dark-up;
+  }
+}

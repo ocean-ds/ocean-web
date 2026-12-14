@@ -8,6 +8,7 @@ import { expandableArgTypes } from '../../../../../.storybook/docs-blocks/transa
 import {
   CHILD_POSITIONS,
   childRows,
+  expandableCaptionFullWidthParent,
   expandableParent,
 } from '../../../../../.storybook/docs-blocks/transaction-list/fixtures';
 import { inList } from '../../../../../.storybook/docs-blocks/transaction-list/story-helpers';
@@ -56,3 +57,23 @@ export const Collapsed: Story = { args: { expanded: false } };
 
 /** The items that compose the total, on a timeline, with the supporting text. */
 export const Expanded: Story = { args: { expanded: true } };
+
+/** The caption of the main row on its own line, in full; only the value on the right. */
+export const CaptionFullWidthCollapsed: Story = {
+  name: 'Caption full width collapsed',
+  args: {
+    ...expandableCaptionFullWidthParent,
+    captionLayout: 'full-width',
+    expanded: false,
+  },
+};
+
+/** Only the main row changes: the child items keep their own caption. */
+export const CaptionFullWidthExpanded: Story = {
+  name: 'Caption full width expanded',
+  args: {
+    ...expandableCaptionFullWidthParent,
+    captionLayout: 'full-width',
+    expanded: true,
+  },
+};

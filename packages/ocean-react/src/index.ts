@@ -173,8 +173,11 @@ export * from './TransactionListChildReadOnly';
 
 export type {
   ContentListAmountProps,
+  ContentListAmountValueOnlyProps,
   ContentListDefaultProps,
   TransactionListBaseProps,
+  TransactionListCaptionLayout,
+  TransactionListCaptionLayoutProps,
   TransactionListChildPosition,
   TransactionListDensity,
   TransactionListIconColor,
