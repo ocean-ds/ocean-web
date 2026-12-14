@@ -29,6 +29,16 @@ export type TransactionListIconColor = 'default' | 'on-color' | 'highlight';
 export type TransactionListDensity = 'default' | 'compact';
 
 /**
+ * Where the caption (`content.caption`) goes:
+ *
+ * - `inline`: third line of the text column, up to two lines (default).
+ * - `full-width`: its own line below the row, across the whole width, always in full
+ *   (wraps, never truncates, breaks long codes). The right side then shows only the value:
+ *   `amount.tag` and `amount.info` are not rendered.
+ */
+export type TransactionListCaptionLayout = 'inline' | 'full-width';
+
+/**
  * Props of the content block (Content List Default): the texts on the left of the row.
  * Passed to every Transaction List item in `content`.
  */
@@ -102,6 +112,46 @@ export type ContentListAmountProps = {
 };
 
 /**
+ * Amount block with only the value: no `tag` and no `info`. Required by
+ * `captionLayout="full-width"`.
+ */
+export type ContentListAmountValueOnlyProps = Omit<
+  ContentListAmountProps,
+  'tag' | 'info'
+> & {
+  /** Not available with `captionLayout="full-width"`: the right side shows only the value. */
+  tag?: never;
+  /** Not available with `captionLayout="full-width"`: the right side shows only the value. */
+  info?: never;
+};
+
+/**
+ * `captionLayout` with the amount it accepts: with `full-width`, the amount has no `tag`
+ * and no `info` (compile error if passed).
+ */
+export type TransactionListCaptionLayoutProps =
+  | {
+      /**
+       * Where the caption goes: `inline` in the text column, or `full-width` on its own line
+       * below the row (in full, wrapping). With `full-width` the right side shows only the
+       * value (no tag, no info).
+       * @default 'inline'
+       */
+      captionLayout?: 'inline';
+      /**
+       * Amount block (right): value, type, tag, info.
+       */
+      amount: ContentListAmountProps;
+    }
+  | {
+      captionLayout: 'full-width';
+      /**
+       * Amount block (right): value, type, strikethrough value and size. No tag and no info.
+       */
+      amount: ContentListAmountValueOnlyProps;
+    };
+
+/**
  * Props shared by every component of the Transaction List family
  * (Read Only, Action, Selectable and the child rows).
  */
@@ -153,6 +203,12 @@ type TransactionListContentProps = {
   indicator?: ReactNode;
   /** Class of the wrapper (the Expandable keeps its own). */
   className?: string;
+  /**
+   * `captionLayout="full-width"`: the caption leaves the text column (it is rendered by
+   * `TransactionListCaption`) and the right side shows only the value (no tag, no info,
+   * no indicator).
+   */
+  captionFullWidth?: boolean;
 };
 
 /**
@@ -174,6 +230,7 @@ export const TransactionListContent = ({
   disabled,
   indicator,
   className = 'ods-transaction-list__content',
+  captionFullWidth = false,
 }: TransactionListContentProps): ReactElement => {
   const resolvedContentSize = contentSize ?? defaultSize;
   const amountSize = size ?? defaultSize;
@@ -183,7 +240,7 @@ export const TransactionListContent = ({
         title={title}
         description={description}
         strikethroughDescription={strikethroughDescription}
-        caption={caption}
+        caption={captionFullWidth ? undefined : caption}
         inverted={inverted}
         type={disabled ? 'inactive' : status}
         size={resolvedContentSize}
@@ -193,15 +250,57 @@ export const TransactionListContent = ({
         type={disabled ? 'inactive' : type}
         size={amountSize}
         strikethroughAmount={strikethroughValue}
-        tag={tag}
-        indicator={indicator}
+        tag={captionFullWidth ? undefined : tag}
+        indicator={captionFullWidth ? undefined : indicator}
         indicatorSize={amountSize ? undefined : 'medium'}
-        additionalData={info}
-        showAdditionalData={Boolean(info)}
+        additionalData={captionFullWidth ? undefined : info}
+        showAdditionalData={!captionFullWidth && Boolean(info)}
       />
     </div>
   );
 };
+
+/**
+ * Caption on its own line below the row (`captionLayout="full-width"`): across the whole
+ * width, in full, wrapping (long codes break anywhere). With a leading icon, it starts
+ * where the text starts.
+ */
+export const TransactionListCaption = ({
+  caption,
+  withLeading,
+  inactive,
+  onClick,
+}: {
+  caption: string;
+  /** Reserves the leading icon slot, so the caption aligns with the text. */
+  withLeading: boolean;
+  /** Inactive color (disabled row or `content.status="inactive"`). */
+  inactive: boolean;
+  /**
+   * Pointer shortcut of an interactive row (Expandable). The row's own button stays the
+   * control for keyboard and screen readers, so the caption gets no role nor tabIndex.
+   */
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+}): ReactElement => (
+  // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+  <div
+    className="ods-transaction-list__caption-row"
+    data-testid="transaction-list-caption"
+    onClick={onClick}
+  >
+    {withLeading && (
+      <span className="ods-transaction-list__caption-leading" aria-hidden />
+    )}
+    <p
+      className={classNames(
+        'ods-typography ods-typography__captionbold ods-transaction-list__caption',
+        { 'ods-transaction-list__caption--inactive': inactive }
+      )}
+    >
+      {caption}
+    </p>
+  </div>
+);
 
 const iconColorClass = (
   block: string,

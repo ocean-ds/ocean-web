@@ -194,8 +194,20 @@ const onClick = (category: string): ArgTypes => ({
   ),
 });
 
+const CAPTION_LAYOUTS = ['inline', 'full-width'];
+/** Read Only and Expandable only: where the caption goes. */
+const captionLayout = (category: string): ArgTypes => ({
+  captionLayout: commonArg(category)(
+    'captionLayout',
+    quoted(CAPTION_LAYOUTS),
+    "'inline'",
+    radio(CAPTION_LAYOUTS)
+  ),
+});
+
 const READ_ONLY = 'Transaction List Read Only';
 export const readOnlyArgTypes: ArgTypes = {
+  ...captionLayout(READ_ONLY),
   ...rowProps(READ_ONLY, { target: 'root `<div>`' }),
   ...nested(),
 };
@@ -264,6 +276,7 @@ export const expandableArgTypes: ArgTypes = {
     "'card'",
     radio(['card', 'text'])
   ),
+  ...captionLayout(EXPANDABLE),
   ...rowProps(EXPANDABLE, { target: 'root `<div>`', divider: 'false' }),
   ...nested(),
 };
