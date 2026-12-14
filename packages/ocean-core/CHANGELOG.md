@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.155.0](https://github.com/ocean-ds/ocean-web/compare/v1.154.2...v1.155.0) (2026-12-14)
+
+### Features
+
+- **transaction-list:** legenda em linha própria com captionLayout (MR-1138) ([#1310](https://github.com/ocean-ds/ocean-web/issues/1310)) ([d1f8457](https://github.com/ocean-ds/ocean-web/commit/d1f84579b69e3ad17b1d4dda1f11d8a599aa95fd))
+
 ## [1.154.1](https://github.com/ocean-ds/ocean-web/compare/v1.154.0...v1.154.1) (2026-11-19)
 
 ### Bug Fixes
