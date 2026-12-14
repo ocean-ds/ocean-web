@@ -1,4 +1,5 @@
 {
+  "$schema": "node_modules/lerna/schemas/lerna-schema.json",
   "version": "1.154.2",
   "npmClient": "yarn",
   "packages": ["packages/*"],
@@ -14,11 +15,9 @@
       "loglevel": "verbose"
     },
     "publish": {
-      "verifyAccess": false,
       "preDistTag": "next",
       "loglevel": "verbose",
       "contents": "dist"
     }
-  },
-  "$schema": "node_modules/lerna/schemas/lerna-schema.json"
+  }
 }
