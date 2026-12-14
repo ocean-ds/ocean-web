@@ -18,7 +18,9 @@ import {
   CHILD_POSITIONS,
   RowFixture,
   TAGS,
+  captionFullWidthRow,
   childRows,
+  expandableCaptionFullWidthParent,
   expandableParent,
   menuActions,
   rows,
@@ -239,13 +241,91 @@ const FamilyMatrices = ({
 
 const HOVER = 'ods-transaction-list--show-hover';
 
+const LONG_CAPTION = `${captionFullWidthRow.content.caption} · ${captionFullWidthRow.content.caption} · ${captionFullWidthRow.content.caption}`;
+
+const CAPTION_LAYOUTS = [
+  ['icon · default', true, 'default'],
+  ['icon · compact', true, 'compact'],
+  ['no icon · default', false, 'default'],
+  ['no icon · compact', false, 'compact'],
+] as const;
+
+/**
+ * `captionLayout="full-width"`: state × icon × density, amount types and a long caption.
+ * The tag and the info are passed on purpose: they must not render.
+ */
+const CaptionFullWidthMatrix = ({
+  render,
+  row,
+  hover,
+}: {
+  render: Render;
+  row: Props & { amount: Props; content: Props };
+  hover?: string;
+}) => (
+  <>
+    <Block title="Caption full width · state × icon × density">
+      <MatrixGrid
+        columns={CAPTION_LAYOUTS.map(([label]) => label)}
+        rows={stateCases(hover).map(([label, props]) => ({
+          label,
+          cells: CAPTION_LAYOUTS.map(([, withIcon, density]) =>
+            cell(
+              render({
+                ...row,
+                ...(withIcon ? {} : { icon: undefined }),
+                ...props,
+                density,
+                captionLayout: 'full-width',
+                showDivider: false,
+              })
+            )
+          ),
+        }))}
+      />
+    </Block>
+    <Block title="Caption full width · amount type × caption length">
+      <MatrixGrid
+        columns={['UR code', 'Long caption', 'Tag and info passed']}
+        rows={AMOUNT_TYPE_CASES.map(([type, amount]) => ({
+          label: type,
+          cells: [
+            { caption: row.content.caption, extra: {} },
+            { caption: LONG_CAPTION, extra: {} },
+            {
+              caption: row.content.caption,
+              extra: { tag: TAGS.scheduled, info: 'Advance fee' },
+            },
+          ].map(({ caption, extra }) =>
+            cell(
+              render({
+                ...row,
+                content: { ...row.content, caption },
+                amount: { ...row.amount, ...amount, type, ...extra },
+                captionLayout: 'full-width',
+                showDivider: false,
+              })
+            )
+          ),
+        }))}
+      />
+    </Block>
+  </>
+);
+
 export const ReadOnly: Story = {
   name: 'Transaction List Read Only',
   render: () => (
-    <FamilyMatrices
-      render={(props) => <TransactionListReadOnly {...(props as any)} />}
-      row={rows.bankTransfer}
-    />
+    <>
+      <FamilyMatrices
+        render={(props) => <TransactionListReadOnly {...(props as any)} />}
+        row={rows.bankTransfer}
+      />
+      <CaptionFullWidthMatrix
+        render={(props) => <TransactionListReadOnly {...(props as any)} />}
+        row={captionFullWidthRow}
+      />
+    </>
   ),
 };
 
@@ -411,6 +491,34 @@ export const Expandable: Story = {
                   </TransactionListExpandable>
                 ),
               ],
+            })
+          )}
+        />
+      </Block>
+      <CaptionFullWidthMatrix
+        render={(props) => <TransactionListExpandable {...(props as any)} />}
+        row={expandableCaptionFullWidthParent}
+        hover="ods-list-expandable--show-hover"
+      />
+      <Block title="Caption full width · collapsed / expanded × state">
+        <MatrixGrid
+          columns={['Collapsed', 'Expanded']}
+          rows={stateCases('ods-list-expandable--show-hover').map(
+            ([label, props]) => ({
+              label,
+              cells: [false, true].map((expanded) =>
+                cell(
+                  <TransactionListExpandable
+                    {...expandableCaptionFullWidthParent}
+                    {...props}
+                    captionLayout="full-width"
+                    supportingText="Fees already deducted"
+                    expanded={expanded}
+                  >
+                    {expandableChildren}
+                  </TransactionListExpandable>
+                )
+              ),
             })
           )}
         />

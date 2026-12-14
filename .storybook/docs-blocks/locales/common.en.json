@@ -74,7 +74,8 @@
     "onClick": "Called once per click. Not called while disabled or loading.",
     "className": "Class on the root element. `ref` and the other attributes go to the {target}.",
     "content": "Props of [Content List Default](docs:components-lists-content-list-content-list-default--overview): title, description, caption, status, size.",
-    "amount": "Props of [Content List Amount](docs:components-lists-content-list-content-list-amount--overview): value, type, tag, info, size."
+    "amount": "Props of [Content List Amount](docs:components-lists-content-list-content-list-amount--overview): value, type, tag, info, size.",
+    "captionLayout": "Where the caption goes: `inline` in the text column (up to two lines) or `full-width` on its own line below the row, in full. With `full-width` the right side shows only the value: `amount.tag` and `amount.info` are not accepted."
   },
   "tokens": {
     "intro": "Generated from the component styles at build time. Values without an Ocean token are marked.",

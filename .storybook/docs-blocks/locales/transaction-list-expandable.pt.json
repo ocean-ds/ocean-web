@@ -8,6 +8,14 @@
     "expanded": {
       "title": "Expandido",
       "text": "`expanded` mostra os itens filhos em uma linha do tempo e o `supportingText` abaixo deles. Use Child Read Only ou Child Action como filhos, com `position` em cada um."
+    },
+    "captionFullWidthCollapsed": {
+      "title": "Legenda em largura total fechado",
+      "text": "`captionLayout=\"full-width\"` leva a legenda da linha principal para uma linha própria abaixo dela, inteira; o hover e o clique cobrem essa linha também. Só com `content`. O lado direito mostra só o valor: sem etiqueta, sem dado adicional e sem indicador."
+    },
+    "captionFullWidthExpanded": {
+      "title": "Legenda em largura total aberto",
+      "text": "A opção vale só para a linha principal: os itens de dentro mantêm a legenda deles."
     }
   },
   "rules": [
@@ -15,7 +23,8 @@
     "Controle o estado: passe `expanded` e atualize-o em `onToggle`.",
     "Use apenas Child Read Only e Child Action como filhos e defina `position` em cada um.",
     "Defina `content.size` e `amount.size` para alinhar a linha com as demais da lista.",
-    "Mantenha o `supportingText` em uma frase curta."
+    "Mantenha o `supportingText` em uma frase curta.",
+    "Com `captionLayout=\"full-width\"` passe `content` e um valor sem extras: `amount.tag`, `amount.info`, `amountTag`, `additionalData` e `amountIndicator` são recusados e não aparecem."
   ],
   "api": {
     "expanded": "Mostra os itens filhos. Controlado: use com `onToggle`.",
