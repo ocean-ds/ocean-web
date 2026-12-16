@@ -2,6 +2,7 @@ import React from 'react';
 import {
   colorBrandPrimaryUp,
   colorBrandPrimaryPure,
+  opacityLevelMedium,
 } from '@useblu/ocean-tokens/web/tokens';
 
 const IconMd: React.FunctionComponent = () => (
@@ -13,7 +14,7 @@ const IconMd: React.FunctionComponent = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <circle
-      opacity="0.4"
+      opacity={opacityLevelMedium}
       cx="12"
       cy="12"
       r="10"
