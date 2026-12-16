@@ -595,6 +595,49 @@ export const IndicatorsAppPlatform: Story = {
   ),
 };
 
+export const MobileSpacing: Story = {
+  parameters: {
+    controls: { disable: true },
+    layout: 'padded',
+    viewport: {
+      defaultViewport: 'mobile375',
+      viewports: {
+        mobile375: {
+          name: 'Mobile (375px)',
+          styles: { width: '375px', height: '667px' },
+          type: 'mobile',
+        },
+      },
+    },
+    chromatic: { viewports: [375] },
+  },
+  render: () => (
+    <div style={{ ...storyStyles.container, width: '100%' }}>
+      {(['web', 'app'] as const).map((platform) => (
+        <React.Fragment key={platform}>
+          <ListSelectable
+            title={`${platform === 'web' ? 'Web' : 'App'} without Tag`}
+            description="Account details"
+            platform={platform}
+            radio={{ id: `${platform}-without-tag`, name: 'mobile-spacing' }}
+          />
+          <ListSelectable
+            title={`${platform === 'web' ? 'Web' : 'App'} with Tag`}
+            description="Account details"
+            platform={platform}
+            indicator={
+              <Tag type="positive" size="small" setIconOff>
+                Active
+              </Tag>
+            }
+            radio={{ id: `${platform}-with-tag`, name: 'mobile-spacing' }}
+          />
+        </React.Fragment>
+      ))}
+    </div>
+  ),
+};
+
 export const SelectableDisabled: Story = {
   parameters: {
     controls: { disable: true },
