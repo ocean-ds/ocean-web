@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
 import Badge from '../../Badge';
 import Tag from '../../Tag';
+import Typography from '../../Typography';
 import ListSelectable from '../ListSelectable';
 
 import List from '../../List';
@@ -613,26 +614,53 @@ export const MobileSpacing: Story = {
   },
   render: () => (
     <div style={{ ...storyStyles.container, width: '100%' }}>
-      {(['web', 'app'] as const).map((platform) => (
-        <React.Fragment key={platform}>
-          <ListSelectable
-            title={`${platform === 'web' ? 'Web' : 'App'} without Tag`}
-            description="Account details"
-            platform={platform}
-            radio={{ id: `${platform}-without-tag`, name: 'mobile-spacing' }}
-          />
-          <ListSelectable
-            title={`${platform === 'web' ? 'Web' : 'App'} with Tag`}
-            description="Account details"
-            platform={platform}
-            indicator={
-              <Tag type="positive" size="small" setIconOff>
-                Active
-              </Tag>
-            }
-            radio={{ id: `${platform}-with-tag`, name: 'mobile-spacing' }}
-          />
-        </React.Fragment>
+      {(['radio', 'checkbox'] as const).map((control) => (
+        <section
+          key={control}
+          style={{ ...storyStyles.container, width: '100%' }}
+        >
+          <Typography variant="heading4">
+            {control === 'radio' ? 'Radio' : 'Checkbox'}
+          </Typography>
+          {(['web', 'app'] as const).flatMap((platform) =>
+            ['default', 'selected', 'disabled'].flatMap((state) =>
+              [false, true].map((hasTag) => {
+                const tag = hasTag ? 'with' : 'without';
+                const id = `${control}-${platform}-${state}-${tag}-tag`;
+                const disabled = state === 'disabled';
+                const input = {
+                  id,
+                  defaultChecked: state === 'selected',
+                  disabled,
+                };
+                const platformName = platform === 'web' ? 'Web' : 'App';
+                return (
+                  <ListSelectable
+                    key={id}
+                    title={
+                      state === 'default'
+                        ? `${platformName} ${tag} Tag`
+                        : `${platformName} ${state} ${tag} Tag`
+                    }
+                    description="Account details"
+                    platform={platform}
+                    disabled={disabled}
+                    indicator={
+                      hasTag ? (
+                        <Tag type="positive" size="small" setIconOff>
+                          Active
+                        </Tag>
+                      ) : undefined
+                    }
+                    {...(control === 'radio'
+                      ? { radio: { ...input, name: id } }
+                      : { checkbox: input })}
+                  />
+                );
+              })
+            )
+          )}
+        </section>
       ))}
     </div>
   ),
