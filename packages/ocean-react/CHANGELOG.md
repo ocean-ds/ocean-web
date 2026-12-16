@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.155.1](https://github.com/ocean-ds/ocean-web/compare/v1.155.0...v1.155.1) (2026-12-16)
+
+### Bug Fixes
+
+- **list-selectable:** preserve 16px mobile spacing for web and app modes (MR-1153) ([#1311](https://github.com/ocean-ds/ocean-web/issues/1311)) ([5b0fa6d](https://github.com/ocean-ds/ocean-web/commit/5b0fa6d095a24c8325c87fe4e81727611c772c22))
+
 # [1.155.0](https://github.com/ocean-ds/ocean-web/compare/v1.154.2...v1.155.0) (2026-12-14)
 
 ### Features
