@@ -29,7 +29,7 @@
   "author": "Blu Pagamentos <devs@useblu.com.br>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ocean-ds/ocean-web.git",
+    "url": "git+https://github.com/ocean-ds/ocean-web.git",
     "directory": "packages/ocean-react"
   },
   "dependencies": {
