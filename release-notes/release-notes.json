@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T20:22:06.189Z",
+  "generatedAt": "2026-12-18T21:57:01.795Z",
   "complete": true,
   "repos": {
     "web": {
@@ -1509,23 +1509,6 @@
                 "text": "setting list",
                 "pr": 1169,
                 "url": "https://github.com/ocean-ds/ocean-web/pull/1169"
-              }
-            ],
-            "fixed": [],
-            "removed": [],
-            "other": []
-          }
-        },
-        {
-          "version": "v1.91.0",
-          "date": "2025-07-23T19:59:54Z",
-          "url": "https://github.com/ocean-ds/ocean-web/releases/tag/v1.91.0",
-          "groups": {
-            "added": [
-              {
-                "text": "create list doc",
-                "pr": 1168,
-                "url": "https://github.com/ocean-ds/ocean-web/pull/1168"
               }
             ],
             "fixed": [],
