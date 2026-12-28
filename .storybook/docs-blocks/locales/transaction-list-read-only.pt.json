@@ -4,6 +4,26 @@
     "default": {
       "title": "Padrão",
       "text": "Conteúdo à esquerda, valor à direita e um ícone opcional no início. Agrupe as linhas dentro de `List`."
+    },
+    "captionFullWidth": {
+      "title": "Legenda em largura total",
+      "text": "`captionLayout=\"full-width\"` leva `content.caption` para uma linha própria abaixo da linha, com a largura toda. A legenda aparece inteira e quebra linha, inclusive dentro de códigos longos sem espaço; ela nunca corta. Com ícone, começa onde o texto começa. O lado direito mostra só o valor: sem etiqueta e sem dado adicional. **Use** quando a legenda é um código ou identificador que a pessoa lê ou copia caractere por caractere e que não cabe na coluna do texto. **Não use** para legendas curtas (data, hora, \"6 de 12\"), para mais de um dado na legenda, ou quando a linha precisa de etiqueta ou dado adicional ao lado do valor: mantenha a legenda padrão `inline`."
+    },
+    "captionFullWidthWithoutIcon": {
+      "title": "Legenda em largura total sem ícone",
+      "text": "Sem ícone, a legenda começa na margem da linha, alinhada com o título."
+    },
+    "captionFullWidthCompact": {
+      "title": "Legenda em largura total compacta",
+      "text": "Com `density=\"compact\"` o espaço abaixo da legenda segue a densidade (8px); o espaço entre a linha e a legenda não muda."
+    },
+    "captionFullWidthDisabled": {
+      "title": "Legenda em largura total desabilitada",
+      "text": "`disabled` passa a legenda para a cor inativa, como o resto da linha."
+    },
+    "captionFullWidthPositive": {
+      "title": "Legenda em largura total com valor positivo",
+      "text": "O tipo do valor continua livre (positivo, negativo, riscado, inativo); o valor continua centralizado com o título e a descrição, não com a legenda."
     }
   },
   "rules": [
@@ -12,7 +32,8 @@
     "Passe os valores formatados e sem sinal; `amount.type` adiciona o sinal e a cor.",
     "Coloque as linhas dentro de `List` e use `showDivider={false}` na última linha.",
     "Use `disabled` para linhas indisponíveis; nunca esmaeça a linha com opacidade ou classes próprias.",
-    "Não recrie a linha com `div` e flex."
+    "Não recrie a linha com `div` e flex.",
+    "Com `captionLayout=\"full-width\"` o lado direito mostra só o valor: não passe `amount.tag` nem `amount.info` (o tipo recusa e a linha não desenha)."
   ],
   "api": {}
 }

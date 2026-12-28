@@ -1,10 +1,6 @@
 .ods-list-selectable {
   &__indicator {
     margin-left: $spacing-inline-xxs-extra;
-
-    &--app {
-      margin-right: $spacing-inline-xxs;
-    }
   }
 
   .ods-checkbox__root,
@@ -26,10 +22,6 @@
     display: flex;
     padding-left: $spacing-inline-xs;
     width: 100%;
-
-    @include media-breakpoint-down(md) {
-      padding-left: 0;
-    }
   }
 
   &--loading {
@@ -45,6 +37,12 @@
     .ods-radio__root {
       display: flex;
       flex-direction: row-reverse;
+    }
+
+    .ods-checkbox__label,
+    .ods-radio__label {
+      padding-left: 0;
+      padding-right: $spacing-inline-xs;
     }
   }
 }

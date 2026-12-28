@@ -74,7 +74,8 @@
     "onClick": "Chamado uma vez por clique. Não é chamado quando desabilitado ou carregando.",
     "className": "Classe no elemento raiz. `ref` e os demais atributos vão para o {target}.",
     "content": "Props do [Content List Default](docs:components-lists-content-list-content-list-default--overview): título, descrição, legenda, status, tamanho.",
-    "amount": "Props do [Content List Amount](docs:components-lists-content-list-content-list-amount--overview): valor, tipo, tag, informação, tamanho."
+    "amount": "Props do [Content List Amount](docs:components-lists-content-list-content-list-amount--overview): valor, tipo, tag, informação, tamanho.",
+    "captionLayout": "Onde a legenda fica: `inline` na coluna do texto (até duas linhas) ou `full-width` numa linha própria abaixo da linha, inteira. Com `full-width` o lado direito mostra só o valor: `amount.tag` e `amount.info` não são aceitos."
   },
   "tokens": {
     "intro": "Gerado a partir dos estilos do componente durante o build. Valores sem token do Ocean estão marcados.",

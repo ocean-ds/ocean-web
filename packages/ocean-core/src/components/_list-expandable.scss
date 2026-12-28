@@ -254,3 +254,52 @@
     @include list-state-blend;
   }
 }
+
+// Caption full width (`captionLayout="full-width"`, main row only): the caption line
+// (`.ods-transaction-list__caption-row`) sits below the button, inside `__header`, so its text
+// can be selected. The header carries the hover of both; the button gives its bottom padding
+// to the caption line and drops its own highlight (no double multiply).
+.ods-list-expandable--caption-full-width {
+  // Doubled class: wins over the button's own hover, focus and compact rules.
+  &.ods-list-expandable > .ods-list-expandable__header {
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.2s ease;
+    width: 100%;
+
+    &:hover,
+    &:has(> .ods-list-expandable__main:focus-visible) {
+      @include list-state-blend;
+    }
+
+    > .ods-list-expandable__main {
+      padding-bottom: 0;
+    }
+
+    > .ods-list-expandable__main:hover,
+    > .ods-list-expandable__main:focus-visible {
+      background-color: transparent;
+      mix-blend-mode: normal;
+    }
+  }
+
+  &.ods-list-expandable--show-hover > .ods-list-expandable__header {
+    @include list-state-blend;
+
+    > .ods-list-expandable__main {
+      background-color: transparent;
+      mix-blend-mode: normal;
+    }
+  }
+
+  // A click on the caption toggles the row (the button stays the keyboard control).
+  &:not(.ods-list-expandable--disabled) .ods-transaction-list__caption-row {
+    cursor: pointer;
+  }
+}
+
+// The Expandable main row puts 8 (Spacing/Xxs) between the icon and the text, so the caption
+// line uses the same gap to start where the text starts.
+.ods-list-expandable__header .ods-transaction-list__caption-row {
+  gap: $spacing-stack-xxs;
+}

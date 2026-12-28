@@ -189,6 +189,34 @@ export const expandableParent: RowFixture = {
   icon: inflow,
 };
 
+/** A receivable unit code: a long identifier without spaces, read or copied in full. */
+export const RECEIVABLE_UNIT_CODE = 'a3f1c9e2-7b4d-4e8a-9c21-5d6f0b8e1a27';
+
+/**
+ * Row with the caption on its own line (`captionLayout="full-width"`): the right side shows
+ * only the value, so the amount has no tag and no info.
+ */
+export const captionFullWidthRow = {
+  content: {
+    title: 'Installment 1 of 3',
+    description: 'Tidewater Company',
+    caption: RECEIVABLE_UNIT_CODE,
+  },
+  amount: { value: 'R$ 2.273,11' },
+  icon: inflow,
+};
+
+/** Expandable parent with the caption on its own line: only the value on the right. */
+export const expandableCaptionFullWidthParent = {
+  content: { ...expandableParent.content, caption: RECEIVABLE_UNIT_CODE },
+  amount: {
+    value: 'R$ 7.899,01',
+    type: 'positive' as const,
+    size: 'md' as const,
+  },
+  icon: inflow,
+};
+
 export const childRows: RowFixture[] = [
   {
     content: { title: 'Gross amount', description: 'Card sales' },

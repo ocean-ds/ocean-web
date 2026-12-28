@@ -17,7 +17,9 @@ import {
   CHILD_POSITIONS,
   RowFixture,
   TAGS,
+  captionFullWidthRow,
   childRows,
+  expandableCaptionFullWidthParent,
   expandableParent,
   handlers,
   menuActions,
@@ -138,7 +140,43 @@ export const readOnlyDoc: Omit<ComponentDocConfig, 'story'> = {
   imports:
     "import { List, TransactionListReadOnly } from '@useblu/ocean-react';",
   primary: { rows: group(readOnly, statementRows) },
-  sections: [{ key: 'default', example: one(readOnly, rows.supplierPayment) }],
+  sections: [
+    { key: 'default', example: one(readOnly, rows.supplierPayment) },
+    {
+      key: 'captionFullWidth',
+      example: one(readOnly, captionFullWidthRow, {
+        captionLayout: 'full-width',
+      }),
+    },
+    {
+      key: 'captionFullWidthWithoutIcon',
+      example: one(readOnly, captionFullWidthRow, {
+        icon: undefined,
+        captionLayout: 'full-width',
+      }),
+    },
+    {
+      key: 'captionFullWidthCompact',
+      example: one(readOnly, captionFullWidthRow, {
+        captionLayout: 'full-width',
+        density: 'compact',
+      }),
+    },
+    {
+      key: 'captionFullWidthDisabled',
+      example: one(readOnly, captionFullWidthRow, {
+        captionLayout: 'full-width',
+        disabled: true,
+      }),
+    },
+    {
+      key: 'captionFullWidthPositive',
+      example: one(readOnly, captionFullWidthRow, {
+        amount: { ...captionFullWidthRow.amount, type: 'positive' },
+        captionLayout: 'full-width',
+      }),
+    },
+  ],
   options: rowOptions(readOnly, statementRows),
   platforms: snippets.readOnly,
   argTypes: readOnlyArgTypes,
@@ -273,6 +311,35 @@ export const expandableDoc: Omit<ComponentDocConfig, 'story'> = {
       example: {
         rows: [
           <TransactionListExpandable key="e" {...expandableBase} expanded>
+            {children}
+          </TransactionListExpandable>,
+        ],
+      },
+    },
+    {
+      key: 'captionFullWidthCollapsed',
+      example: {
+        rows: [
+          <TransactionListExpandable
+            key="e"
+            {...expandableBase}
+            {...expandableCaptionFullWidthParent}
+            captionLayout="full-width"
+          />,
+        ],
+      },
+    },
+    {
+      key: 'captionFullWidthExpanded',
+      example: {
+        rows: [
+          <TransactionListExpandable
+            key="e"
+            {...expandableBase}
+            {...expandableCaptionFullWidthParent}
+            captionLayout="full-width"
+            expanded
+          >
             {children}
           </TransactionListExpandable>,
         ],

@@ -13,13 +13,15 @@ import {
 import SkeletonBar from '../_shared/components/SkeletonBar';
 import {
   ContentListAmountProps,
+  ContentListAmountValueOnlyProps,
   ContentListDefaultProps,
+  TransactionListCaption,
   TransactionListContent,
   TransactionListDensity,
   TransactionListIconColor,
 } from '../_shared/components/TransactionListParts';
 
-export type TransactionListExpandableProps = {
+type TransactionListExpandableBaseProps = {
   /**
    * Content block (left): title, description, caption. Takes precedence over the flat
    * `title`, `description`, `caption`, `inverted`, `status` and `contentSize` props.
@@ -162,6 +164,35 @@ export type TransactionListExpandableProps = {
   showDivider?: boolean;
 } & Omit<React.ComponentPropsWithoutRef<'div'>, 'children' | 'content'>;
 
+/**
+ * `captionLayout` of the main row. `full-width` needs the `content` object and an amount
+ * with only the value: `amount.tag`, `amount.info`, `amountTag`, `additionalData` and
+ * `amountIndicator` are refused (compile error) and not rendered.
+ */
+type TransactionListExpandableCaptionLayoutProps =
+  | {
+      /**
+       * Where the caption of the main row goes: `inline` in the text column, or
+       * `full-width` on its own line below the row (in full, wrapping). Only with `content`;
+       * the child items are not affected. With `full-width` the right side shows only the
+       * value (no tag, no info, no indicator).
+       * @default 'inline'
+       */
+      captionLayout?: 'inline';
+    }
+  | {
+      captionLayout: 'full-width';
+      content: ContentListDefaultProps;
+      amount: ContentListAmountValueOnlyProps | string;
+      amountTag?: never;
+      additionalData?: never;
+      amountIndicator?: never;
+    };
+
+export type TransactionListExpandableProps =
+  TransactionListExpandableBaseProps &
+    TransactionListExpandableCaptionLayoutProps;
+
 const TransactionListExpandable = React.forwardRef<
   HTMLDivElement,
   TransactionListExpandableProps
@@ -196,10 +227,13 @@ const TransactionListExpandable = React.forwardRef<
       className,
       disabled = false,
       showDivider = false,
+      captionLayout = 'inline',
       ...rest
     },
     ref
   ) => {
+    // Only the `content` API gets the option; the flat props keep the inline caption.
+    const captionFullWidth = captionLayout === 'full-width' && !!content;
     const contentBlock: ContentListDefaultProps = content ?? {
       title,
       description,
@@ -209,6 +243,8 @@ const TransactionListExpandable = React.forwardRef<
       status,
       size: contentSize,
     };
+    const showCaptionRow =
+      captionFullWidth && !loading && Boolean(contentBlock.caption);
     const amountBlock: ContentListAmountProps =
       typeof amount === 'string'
         ? {
@@ -268,6 +304,7 @@ const TransactionListExpandable = React.forwardRef<
           amount={amountBlock}
           indicator={legacyIndicator}
           disabled={false}
+          captionFullWidth={captionFullWidth}
         />
         <div className="ods-list-expandable__trailing">
           <div className="ods-list-expandable__action">
@@ -276,6 +313,20 @@ const TransactionListExpandable = React.forwardRef<
         </div>
       </>
     );
+
+    // Full width: a click on the caption toggles like the button, unless it ends with text
+    // selected in the caption (drag to copy).
+    const handleCaptionClick = (event: React.MouseEvent<HTMLDivElement>) => {
+      if (disabled) return;
+      // A document in a browsing context always has a selection object.
+      const selection = window.getSelection() as Selection;
+      const selectedInCaption =
+        selection.toString() !== '' &&
+        (event.currentTarget.contains(selection.anchorNode) ||
+          event.currentTarget.contains(selection.focusNode));
+      if (selectedInCaption) return;
+      handleToggle();
+    };
 
     const containerClassName = classNames(
       'ods-list-expandable',
@@ -286,8 +337,25 @@ const TransactionListExpandable = React.forwardRef<
         'ods-list-expandable--disabled': disabled,
         'ods-list-expandable--loading': loading,
         'ods-list-expandable--compact': density === 'compact',
+        'ods-list-expandable--caption-full-width': showCaptionRow,
         [`ods-list-expandable--${type}`]: type,
       }
+    );
+
+    const mainButton = (
+      <button
+        type="button"
+        className="ods-list-expandable__main"
+        onClick={loading ? undefined : handleToggle}
+        disabled={disabled || loading}
+        aria-expanded={expanded}
+        aria-label={`${expanded ? 'Recolher' : 'Expandir'} ${
+          contentBlock.title
+        }`}
+        data-testid="transaction-list-expandable-button"
+      >
+        {loading ? renderLoadingContent() : renderContent()}
+      </button>
     );
 
     return (
@@ -297,19 +365,21 @@ const TransactionListExpandable = React.forwardRef<
         className={containerClassName}
         {...rest}
       >
-        <button
-          type="button"
-          className="ods-list-expandable__main"
-          onClick={loading ? undefined : handleToggle}
-          disabled={disabled || loading}
-          aria-expanded={expanded}
-          aria-label={`${expanded ? 'Recolher' : 'Expandir'} ${
-            contentBlock.title
-          }`}
-          data-testid="transaction-list-expandable-button"
-        >
-          {loading ? renderLoadingContent() : renderContent()}
-        </button>
+        {showCaptionRow ? (
+          // Full width: the caption line sits below the button (selectable text); the
+          // header carries the hover of both.
+          <div className="ods-list-expandable__header">
+            {mainButton}
+            <TransactionListCaption
+              caption={contentBlock.caption as string}
+              withLeading={Boolean(icon)}
+              inactive={contentBlock.status === 'inactive'}
+              onClick={handleCaptionClick}
+            />
+          </div>
+        ) : (
+          mainButton
+        )}
         {showDivider && !expanded && (
           <div
             className="ods-list-expandable__divider"

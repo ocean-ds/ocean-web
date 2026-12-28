@@ -8,6 +8,14 @@
     "expanded": {
       "title": "Expanded",
       "text": "`expanded` shows the child items on a timeline and the `supportingText` below them. Use Child Read Only or Child Action as children, with `position` set on each."
+    },
+    "captionFullWidthCollapsed": {
+      "title": "Caption full width collapsed",
+      "text": "`captionLayout=\"full-width\"` moves the caption of the main row to its own line below it, in full; the hover and the click cover that line too. Only with `content`. The right side shows only the value: no tag, no info, no indicator."
+    },
+    "captionFullWidthExpanded": {
+      "title": "Caption full width expanded",
+      "text": "The option applies only to the main row: the child items keep their own caption."
     }
   },
   "rules": [
@@ -15,7 +23,8 @@
     "Control the state: pass `expanded` and update it in `onToggle`.",
     "Use only Child Read Only and Child Action as children, and set `position` on every child.",
     "Set `content.size` and `amount.size` so the row aligns with the other rows of the list.",
-    "Keep `supportingText` to one short sentence."
+    "Keep `supportingText` to one short sentence.",
+    "With `captionLayout=\"full-width\"` pass `content` and an amount with only the value: `amount.tag`, `amount.info`, `amountTag`, `additionalData` and `amountIndicator` are refused and not rendered."
   ],
   "api": {
     "expanded": "Shows the child items. Controlled: use it with `onToggle`.",

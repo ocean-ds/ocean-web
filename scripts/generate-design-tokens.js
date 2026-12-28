@@ -198,6 +198,9 @@ const PART_NAMES = {
   'ods-transaction-list__trailing': 'Trailing',
   'ods-transaction-list__chevron': 'Chevron',
   'ods-transaction-list__divider': 'Divider',
+  'ods-transaction-list__caption-row': 'Caption line',
+  'ods-transaction-list__caption-leading': 'Caption leading slot',
+  'ods-transaction-list__caption': 'Caption',
   'ods-transaction-list__skeleton': 'Skeleton',
   'ods-transaction-list__skeleton-text': 'Skeleton',
   'ods-transaction-list__skeleton-amount': 'Skeleton',
@@ -209,6 +212,7 @@ const PART_NAMES = {
   'ods-skeleton-bar': 'Skeleton',
   'ods-list-expandable': 'Row',
   'ods-list-expandable__main': 'Row',
+  'ods-list-expandable__header': 'Row',
   'ods-list-expandable__icon': 'Icon',
   'ods-list-expandable__transaction-content': 'Content area',
   'ods-list-expandable__trailing': 'Trailing',
@@ -313,6 +317,7 @@ const STATE_NAMES = {
   white: 'White background',
   segmented: 'With segmented control',
   'all-filters': 'With all filters',
+  'caption-full-width': 'Caption full width',
 };
 
 const describe = (selector) => {
@@ -373,6 +378,8 @@ const ROW_VARIANTS = {
   ),
   icon: (s) =>
     /__icon(?![\w-])|__icon--/.test(s) && !s.includes('timeline-icon'),
+  // `captionLayout="full-width"`: Read Only and the Expandable main row only.
+  captionFullWidth: has('__caption', '--caption-full-width'),
 };
 
 const ROW_FILE = '_transaction-list.scss';
@@ -407,6 +414,7 @@ const COMPONENTS = {
   'transaction-list-action': {
     files: [ROW_FILE, SKELETON_FILE],
     include: all(
+      not(ROW_VARIANTS.captionFullWidth),
       not(NOT_DOCS),
       not(ROW_VARIANTS.selectable),
       not(ROW_VARIANTS.child)
@@ -415,6 +423,7 @@ const COMPONENTS = {
   'transaction-list-selectable': {
     files: [ROW_FILE, SKELETON_FILE],
     include: all(
+      not(ROW_VARIANTS.captionFullWidth),
       not(NOT_DOCS),
       not(ROW_VARIANTS.child),
       not(ROW_VARIANTS.interactive),
@@ -424,6 +433,7 @@ const COMPONENTS = {
   'transaction-list-child-read-only': {
     files: [ROW_FILE, SKELETON_FILE],
     include: all(
+      not(ROW_VARIANTS.captionFullWidth),
       not(NOT_DOCS),
       not(ROW_VARIANTS.selectable),
       not(ROW_VARIANTS.interactive),
@@ -433,6 +443,7 @@ const COMPONENTS = {
   'transaction-list-child-action': {
     files: [ROW_FILE, SKELETON_FILE],
     include: all(
+      not(ROW_VARIANTS.captionFullWidth),
       not(NOT_DOCS),
       not(ROW_VARIANTS.selectable),
       not(has('__row', '__actions', '--swipe', 'internal-list-actions')),
@@ -440,9 +451,13 @@ const COMPONENTS = {
     ),
   },
   'transaction-list-expandable': {
-    files: ['_list-expandable.scss', SKELETON_FILE],
+    files: ['_list-expandable.scss', SKELETON_FILE, ROW_FILE],
     include: all(
       not(NOT_DOCS),
+      // From the row styles, only the shared caption line (`captionLayout="full-width"`).
+      (selector) =>
+        !selector.startsWith('.ods-transaction-list') ||
+        (has('__caption')(selector) && !selector.includes('--compact')),
       not(
         has('ods-list-action', ':not(.ods-content-list__text)', '__skeleton.')
       )

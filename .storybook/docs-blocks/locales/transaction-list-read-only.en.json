@@ -4,6 +4,26 @@
     "default": {
       "title": "Default",
       "text": "Content on the left, amount on the right and an optional leading icon. Group the rows inside `List`."
+    },
+    "captionFullWidth": {
+      "title": "Caption full width",
+      "text": "`captionLayout=\"full-width\"` moves `content.caption` to its own line below the row, across the whole width. The caption shows in full and wraps, also inside long codes without spaces; it never truncates. With an icon, it starts where the text starts. The right side shows only the value: no tag and no info. **Use it** when the caption is a code or identifier people read or copy character by character and that does not fit in the text column. **Don't use it** for short captions (date, time, \"6 of 12\"), for more than one fact in the caption, or when the row needs a tag or info next to the value: keep the default `inline` caption."
+    },
+    "captionFullWidthWithoutIcon": {
+      "title": "Caption full width without icon",
+      "text": "Without an icon, the caption starts at the row margin, aligned with the title."
+    },
+    "captionFullWidthCompact": {
+      "title": "Caption full width compact",
+      "text": "With `density=\"compact\"` the space below the caption follows the density (8px); the space between the row and the caption stays the same."
+    },
+    "captionFullWidthDisabled": {
+      "title": "Caption full width disabled",
+      "text": "`disabled` turns the caption to the inactive color, like the rest of the row."
+    },
+    "captionFullWidthPositive": {
+      "title": "Caption full width positive",
+      "text": "The amount type stays free (positive, negative, struck through, inactive); the value stays centered with the title and the description, not with the caption."
     }
   },
   "rules": [
@@ -12,7 +32,8 @@
     "Pass amounts formatted and without a sign; `amount.type` adds the sign and the color.",
     "Place rows inside `List` and set `showDivider={false}` on the last row.",
     "Use `disabled` for unavailable rows; never fade a row with opacity or custom classes.",
-    "Don’t rebuild the row with `div` and flex."
+    "Don’t rebuild the row with `div` and flex.",
+    "With `captionLayout=\"full-width\"` the right side shows only the value: don't pass `amount.tag` or `amount.info` (the type refuses them and the row does not render them)."
   ],
   "api": {}
 }

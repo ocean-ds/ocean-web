@@ -2,3 +2,5 @@ dist
 coverage
 storybook-static
 .storybook/assets/release-notes
+
+/.nx/workspace-data
