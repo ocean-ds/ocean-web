@@ -1,6 +1,37 @@
+/* global globalThis */
 /// <reference types="jest" />
 import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { Matcher } from 'react-day-picker';
+
+/**
+ * Pins `new Date()` (no args) to 15/06/2025 for the whole test file, so the
+ * tests do not depend on the day they run: on the 1st there is no earlier day
+ * in the month to be disabled, and on the 30/31 TODAY ± 1 crosses the month.
+ * Other Date uses (parsing, Date.now, timers) stay real so waitFor and
+ * setTimeout-based behavior keeps working.
+ */
+export function pinToday(): void {
+  const RealDate = globalThis.Date;
+  const FIXED_NOW_MS = new RealDate(2025, 5, 15, 12, 0, 0).getTime();
+
+  class PinnedDate extends RealDate {
+    constructor(...args: unknown[]) {
+      if (args.length === 0) {
+        super(FIXED_NOW_MS);
+      } else {
+        // @ts-expect-error - forwarding variadic args to Date constructor
+        super(...args);
+      }
+    }
+  }
+
+  (globalThis as { Date: DateConstructor }).Date =
+    PinnedDate as DateConstructor;
+
+  afterAll(() => {
+    (globalThis as { Date: DateConstructor }).Date = RealDate;
+  });
+}
 
 /**
  * Helper para encontrar e clicar em um dia desabilitado no calendário

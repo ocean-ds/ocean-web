@@ -7,6 +7,7 @@ import ptBr from 'date-fns/locale/pt-BR';
 import { format } from 'date-fns';
 import DatePicker from '../DatePicker';
 import {
+  pinToday,
   openCalendar,
   clickDisabledDay,
   expectTooltipToAppear,
@@ -16,6 +17,8 @@ import {
   makeDisabledDaysListProps,
   LIST_DISABLED_MESSAGE,
 } from '../utils/testHelpers';
+
+pinToday();
 
 const TODAY = new Date().getDate();
 
@@ -264,7 +267,8 @@ test('shows tooltip when clicking on disabled day with disabledDaysMessage', asy
 });
 
 test('tooltip disappears after 3 seconds', async () => {
-  jest.useFakeTimers();
+  // 'legacy' keeps `Date` untouched; modern timers would undo pinToday().
+  jest.useFakeTimers('legacy');
   const onSelectMock = jest.fn();
 
   render(

@@ -1,4 +1,3 @@
-/* global globalThis */
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 
@@ -9,6 +8,7 @@ import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import DatePicker from '../DateRange';
 import {
+  pinToday,
   openCalendar,
   clickDisabledDay,
   expectTooltipToAppear,
@@ -19,29 +19,7 @@ import {
   LIST_DISABLED_MESSAGE,
 } from '../utils/testHelpers';
 
-// Pin `new Date()` (no-args) to a fixed mid-month date so day-of-month
-// arithmetic (TODAY ± 1) never crosses month boundaries — tests broke on
-// the 30/31. Other Date uses (parsing, Date.now, timers) stay real so
-// waitFor and setTimeout-based behavior keeps working.
-const RealDate = globalThis.Date;
-const FIXED_NOW_MS = new RealDate(2025, 5, 15, 12, 0, 0).getTime();
-
-class PinnedDate extends RealDate {
-  constructor(...args: unknown[]) {
-    if (args.length === 0) {
-      super(FIXED_NOW_MS);
-    } else {
-      // @ts-expect-error - forwarding variadic args to Date constructor
-      super(...args);
-    }
-  }
-}
-
-(globalThis as { Date: DateConstructor }).Date = PinnedDate as DateConstructor;
-
-afterAll(() => {
-  (globalThis as { Date: DateConstructor }).Date = RealDate;
-});
+pinToday();
 
 const TODAY = new Date().getDate();
 const YESTERDAY = TODAY - 1;
@@ -757,7 +735,8 @@ test('shows tooltip when clicking on disabled day with disabledDaysMessage', asy
 });
 
 test('tooltip disappears after 3 seconds', async () => {
-  jest.useFakeTimers();
+  // 'legacy' keeps `Date` untouched; modern timers would undo pinToday().
+  jest.useFakeTimers('legacy');
   const onSelectMock = jest.fn();
 
   render(
