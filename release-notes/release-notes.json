@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T17:58:07.015Z",
+  "generatedAt": "2026-12-30T21:20:31.821Z",
   "complete": true,
   "repos": {
     "web": {
@@ -2995,6 +2995,24 @@
       "status": "ok",
       "releases": [
         {
+          "version": "3.11.1741",
+          "date": "2026-12-30T20:09:30Z",
+          "url": "https://github.com/ocean-ds/ocean-ios/releases/tag/3.11.1741",
+          "groups": {
+            "added": [],
+            "fixed": [
+              {
+                "text": "espaços do aviso curto e skeleton sem ícone",
+                "pr": 738,
+                "url": "https://github.com/ocean-ds/ocean-ios/pull/738",
+                "scope": "alert, transaction-list"
+              }
+            ],
+            "removed": [],
+            "other": []
+          }
+        },
+        {
           "version": "3.10.1739",
           "date": "2026-12-14T19:27:11Z",
           "url": "https://github.com/ocean-ds/ocean-ios/releases/tag/3.10.1739",
@@ -4454,23 +4472,6 @@
                 "url": "https://github.com/ocean-ds/ocean-ios/pull/611"
               }
             ],
-            "removed": [],
-            "other": []
-          }
-        },
-        {
-          "version": "3.8.1636",
-          "date": "2025-10-21T19:38:25Z",
-          "url": "https://github.com/ocean-ds/ocean-ios/releases/tag/3.8.1636",
-          "groups": {
-            "added": [
-              {
-                "text": "Add onTapGesture when card disable",
-                "pr": 609,
-                "url": "https://github.com/ocean-ds/ocean-ios/pull/609"
-              }
-            ],
-            "fixed": [],
             "removed": [],
             "other": []
           }
